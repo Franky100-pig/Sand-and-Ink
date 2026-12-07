@@ -692,7 +692,7 @@
         const helpMore = document.getElementById('help-more')
         const moreHref = helpMore ? helpMore.getAttribute('href') : ''
         check('求助浮层有「深入心灵」入口（指向 help.html）',
-              !!helpMore && /(^|\/)help\.html$/.test(moreHref), 'href=' + moreHref)
+              !!helpMore && /(^|\/)help\.html(\?.*)?$/.test(moreHref), 'href=' + moreHref)
 
         state.aiOn = false
         hook.setMode('ink')

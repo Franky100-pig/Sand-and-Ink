@@ -68,7 +68,7 @@ Open `selftest.html` — two groups of checks (Ink 8, Sand 22) show PASS/FAIL. A
 - **Soundscape**: cycles off → rain → tide; synthesized live, 100% offline. Default off.
 - **Clear / Save / Save Movie**: Clear empties the paper; after clearing it becomes **Undo** for 10 seconds (no countdown) — click it to bring the painting back. Save exports PNG; Save Movie records ~15s (MP4, falls back to WebM).
 - **Hide (C)**: hides the toolbar; back with C or Esc.
-- **Need Help?**: opens an in-app panel over the canvas — what this is, what to do if you're struggling, hotlines, and the disclaimer. Close with Esc, the backdrop, or the button.
+- **Need Help?**: opens an in-app panel over the canvas — what this is, what to do if you're struggling, a link to a short illustrated booklet (`help.html`), hotlines, and the disclaimer. Close with Esc, the backdrop, or the button.
 - **Keyboard**: `1`/`2`/`3`/`4` switch Ink/Sand/Fine/Still · `S` save · `R` clear (undoable) · `M` record · `[`/`]` brush size · `C` hide / `Esc` show.
 
 ### Sand mode
@@ -104,7 +104,7 @@ a **timeline replay** built on the existing 1200-frame recording buffer (review,
 >
 > If you or someone you know is in crisis, please reach out. This is a toy, not therapy, and it cannot replace professional help. The lines below are free and confidential. **If there is immediate danger to life, call your local emergency number first.**
 
-The same list is inside the app: click **Need Help?** in the toolbar.
+The same list is inside the app: click **Need Help?** in the toolbar. It also links to a short illustrated booklet (`help.html`) with plain-language notes on anxiety, low mood, sleep, stress, and how to support a friend.
 
 | Region / 地区 | Hotline / 热线 | Hours / 服务时间 |
 | :-- | :-- | :-- |

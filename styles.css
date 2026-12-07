@@ -281,6 +281,21 @@ body.bar-hidden #immersive-note { display: block; }
 .modal-note { color: #8a8075; font-size: 12px; margin-top: 2px; }
 .modal-disclaimer { color: #6b6257; font-size: 12.5px; }
 
+/* 浮层里通往「了解心理问题」小册的入口 */
+.help-more {
+  display: inline-block;
+  margin: 2px 0 14px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid #e0bfca;
+  background: #fffafb;
+  color: #a4576f;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.help-more:hover { background: #fdeef3; border-color: #d2a3b3; }
+
 #help-close {
   margin-top: 8px;
   color: #2a241e;

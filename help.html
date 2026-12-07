@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff8fa" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" />
+  <title>了解心理问题 · 墨息</title>
+  <style>
+    :root {
+      --bg: #fff8fa;
+      --card: #ffffff;
+      --ink: #3a3238;
+      --muted: #8a7d84;
+      --accent: #c9869b;
+      --accent-soft: #e9c8d3;
+      --line: #f0e0e6;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.85 -apple-system, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 36px 22px 72px; }
+
+    .back {
+      display: inline-block;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 4px 0;
+    }
+    .back:hover { color: var(--accent); }
+
+    header { margin: 26px 0 8px; }
+    .kicker {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+      font-size: clamp(28px, 6vw, 38px);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .lead {
+      margin: 0 0 6px;
+      color: var(--muted);
+      max-width: 34em;
+    }
+    .hero {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 18px 0 26px;
+      color: var(--accent-soft);
+    }
+
+    .articles { display: grid; gap: 12px; }
+
+    .article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .article[open] {
+      border-color: var(--accent-soft);
+      box-shadow: 0 8px 26px rgba(201, 134, 155, 0.10);
+    }
+    .article summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 18px;
+      cursor: pointer;
+      list-style: none;
+    }
+    .article summary::-webkit-details-marker { display: none; }
+    .article summary::after {
+      content: '+';
+      margin-left: auto;
+      color: var(--accent);
+      font-size: 18px;
+      line-height: 1;
+    }
+    .article[open] summary::after { content: '−'; }
+    .article h2 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .icon {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      color: var(--accent);
+    }
+    .body {
+      padding: 0 18px 18px 56px;
+      color: #4b4249;
+      font-size: 14.5px;
+    }
+    .body p { margin: 0 0 12px; }
+    .body p:last-child { margin-bottom: 4px; }
+    .body ul { margin: 0 0 12px; padding-left: 1.2em; }
+    .body li { margin: 4px 0; }
+
+    footer {
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    footer p { margin: 0 0 8px; }
+    footer strong { color: var(--ink); font-weight: 600; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 520px) {
+      main { padding: 26px 16px 56px; }
+      .body { padding: 0 16px 16px 16px; }
+      .article summary { padding: 14px 14px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← 回到墨息</a>
+
+  <header>
+    <p class="kicker">墨息 · 心理小册</p>
+    <h1>了解心理问题</h1>
+    <p class="lead">这里没有诊断，也没有标准答案。只是一些朴素的解释，帮你把正在经历的东西说得清楚一点。挑一篇读就好，不用全部看完。</p>
+  </header>
+
+  <svg class="hero" viewBox="0 0 600 110" aria-hidden="true">
+    <path d="M0 82c55-26 110-26 165 0s110 26 165 0 110-26 165 0 55 12 105 4"
+          fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="438" cy="34" r="16" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M418 34h40M438 14v40" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+  </svg>
+
+  <section class="articles">
+
+    <details class="article">
+      <summary>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0"/>
+        </svg>
+        <h2>情绪不是故障，是信号</h2>
+      </summary>
+      <div class="body">
+        <p>难过、烦躁、害怕，都不是身体坏了。它们更像一盏提示灯：有件事需要被看见。</p>
+        <p>情绪本身不会伤人。长期压住不说，才容易越积越重。可以先试着给情绪起个名字——我现在是委屈、是累、还是害怕？说得越具体，它越没那么吓人。</p>
+        <p>也可以写下来，或者找一个信得过的人说说。不用解决，先说清楚就好。</p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 16h12l-1.6-2.2V9a4.4 4.4 0 0 0-8.8 0v4.8L6 16z"/>
+          <path d="M10 19a2 2 0 0 0 4 0"/>
+        </svg>
+        <h2>焦虑：警报器响得太勤</h2>
+      </summary>
+      <div class="body">
+        <p>心跳变快、手心出汗、脑子停不下来，是身体在准备应对危险。</p>
+        <p>有时候并没有真的危险，警报器却一直响。这不是你胆小，是身体太认真了。</p>
+        <p>可以试试：</p>
+        <ul>
+          <li>把呼气放慢，比吸气长一点；</li>
+          <li>把担心的事写下来，分成「我能做的」和「我做不了的」；</li>
+          <li>只处理第一列里最小的一件。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 14a4 4 0 1 1 .9-7.9A5 5 0 0 1 17 8a3.5 3.5 0 0 1 .6 6.9H7z"/>
+          <path d="M9 17l-1 3M13 17l-1 3M17 17l-1 3"/>
+        </svg>
+        <h2>抑郁不只是「心情不好」</h2>
+      </summary>
+      <div class="body">
+        <p>它可能是持续的低落、对什么都提不起劲、睡不好或睡太多、觉得自己没用、注意力变差。</p>
+        <p>这不是「想开点」就能过去的，也不是意志力的问题。</p>
+        <p>如果这种状态持续两周以上，已经影响到吃饭、睡觉、上学，值得找专业的人聊聊——学校心理老师、医院心理科，都可以。</p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16.5 14.5A6.5 6.5 0 1 1 9.5 5a6.5 6.5 0 0 0 7 9.5z"/>
+          <path d="M17 15l.8 1.6 1.7.2-1.3 1.2.4 1.7-1.6-.9-1.6.9.4-1.7-1.3-1.2 1.7-.2z" opacity="0.6"/>
+        </svg>
+        <h2>睡不好，情绪也会跟着变糟</h2>
+      </summary>
+      <div class="body">
+        <p>睡眠和情绪互相影响：睡不好，第二天更容易烦躁；情绪差，又更难入睡。</p>
+        <p>几个小办法：</p>
+        <ul>
+          <li>固定起床时间，比固定睡觉时间更有用；</li>
+          <li>睡前一小时把屏幕放远一点；</li>
+          <li>躺了二十分钟还睡不着，就起来做点安静的事，别在床上硬躺。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 19h4v-4h4v-4h4V7h6"/>
+        </svg>
+        <h2>压力大时，先做一件很小的事</h2>
+      </summary>
+      <div class="body">
+        <p>压力会把注意力拉得很窄，越想「全部做完」越动不了。</p>
+        <p>把任务拆到「五分钟能做完」的程度，先做一件。做完一件，身体会记住「我能动」，再往下走。</p>
+        <p>如果连五分钟都难，就从一分钟开始：倒杯水、洗把脸、把书翻开。</p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="9" r="3"/>
+          <circle cx="17" cy="11" r="2.4"/>
+          <path d="M3 19c0-3 2.8-5 6-5s6 2 6 5"/>
+          <path d="M15 19c0-2 1.8-3.4 3.6-3.4S22 17 22 19"/>
+        </svg>
+        <h2>怎么陪一个难受的朋友</h2>
+      </summary>
+      <div class="body">
+        <p>不用急着给建议，也不用说「这没什么」。</p>
+        <p>可以先说：「我在。你想说就说，不想说也没关系。」然后听着，不打断，不比较。</p>
+        <p>如果对方提到想伤害自己，请认真对待：陪他/她联系可信任的大人、学校心理老师，或拨打热线。不要答应替对方保密。</p>
+      </div>
+    </details>
+
+    <details class="article">
+      <summary>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 4h5v16h-5"/>
+          <path d="M4 12h10M10 8l4 4-4 4"/>
+        </svg>
+        <h2>什么时候该找专业帮助</h2>
+      </summary>
+      <div class="body">
+        <p>当情绪持续很久，影响到吃饭、睡觉、上学；当你有伤害自己或别人的念头；当你觉得撑不住了。</p>
+        <p>找学校心理老师、医院心理科或精神科，或拨打热线，都是正常的选择——不是「有病」才去，而是给自己多一个帮手。</p>
+      </div>
+    </details>
+
+  </section>
+
+  <footer>
+    <p>这些文字只作了解之用，不能替代诊断或治疗。</p>
+    <p>如果情况紧急，请先拨打 <strong>120</strong> / <strong>110</strong>；心理援助热线 <strong>12356</strong>。</p>
+    <p><a href="index.html">← 回到墨息</a></p>
+  </footer>
+</main>
+</body>
+</html>

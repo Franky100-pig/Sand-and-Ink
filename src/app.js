@@ -642,6 +642,11 @@
   on(helpCloseBtn, 'click', closeHelp)
   on(helpModal, 'click', (e) => { if (e.target === helpModal) closeHelp() })  // 点背景关闭
 
+  // 国内站需要把 sharecode 带进新标签页：新标签不一定共享会话 cookie，
+  // 否则 help.html 会落到「链接不完整」的 403 页。本地 / gh-pages 上 search 为空，行为不变。
+  const helpMoreLink = $('help-more')
+  if (helpMoreLink) helpMoreLink.href = 'help.html' + location.search
+
   const brushInput = $('brush')
   function adjustBrush(delta) {
     if (!brushInput) return

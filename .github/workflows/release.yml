@@ -29,7 +29,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p desktop/app
-          cp index.html selftest.html styles.css desktop/app/
+          cp index.html selftest.html help.html styles.css manifest.webmanifest desktop/app/
           cp -r lib src desktop/app/
 
       - name: Install dependencies

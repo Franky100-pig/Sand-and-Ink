@@ -53,7 +53,7 @@ python3 -m http.server 8080
 
 ## Verify it
 
-Open `selftest.html` — two groups of checks (Ink 8, Sand 22) show PASS/FAIL. All green = both engines and the interrupt/yield rules are alive.
+Open `selftest.html` — automated checks (81 assertions) show PASS/FAIL. All green = both engines, the interrupt/yield rules, soundscape, and video export settings are alive.
 
 **Prove it's offline**: turn off Wi-Fi → open `index.html` → paint. Still works = offline confirmed. Or DevTools → Network → check **Offline** → reload; the request list shows only local files, zero external domains.
 
@@ -65,7 +65,7 @@ Open `selftest.html` — two groups of checks (Ink 8, Sand 22) show PASS/FAIL. A
 - **Concentration**: ink darkness only, applied instantly to the whole sheet.
 - **AI companion / patience**: on = paints when you're quiet; steps away the moment you draw. Patience = wait between strokes.
 - **Soundscape**: cycles off → rain → tide; synthesized live, 100% offline. Default off.
-- **Clear / Save / Save Movie**: Clear empties the paper; after clearing it becomes **Undo** for 10 seconds (no countdown) — click it to bring the painting back. Save exports PNG; Save Movie records ~15s (MP4, falls back to WebM).
+- **Clear / Save / Save Movie**: Clear empties the paper; after clearing it becomes **Undo** for 10 seconds (no countdown) — click it to bring the painting back. Save exports PNG. Save Movie records ~15s with a **live progress percentage**, selectable **sound** (rain / tide / mute — synthesized offline, mixed into the video, never played out loud) and **resolution** (720p / 1080p), exporting MP4 (falls back to WebM; if the browser cannot mux audio, it silently exports silent video).
 - **Hide (C)**: hides the toolbar; back with C or Esc.
 - **Need Help?**: opens an in-app panel over the canvas — what this is, what to do if you're struggling, a link to **深入心灵** (a short illustrated booklet, `help.html`), hotlines, and the disclaimer. Close with Esc, the backdrop, or the button.
 - **Keyboard**: `1`/`2`/`3`/`4` switch Ink/Sand/Fine/Still · `S` save · `R` clear (undoable) · `M` record · `[`/`]` brush size · `C` hide / `Esc` show.

@@ -106,20 +106,39 @@
     S.master.gain.linearRampToValueAtTime(to, now + t)
   }
 
+  // 在给定的 AudioContext 上挂一套雨 / 潮音景，输出到 out 节点。
+  // 返回 { stop }；音景播放本身不碰扬声器，由调用方决定 out 接到哪里：
+  //   - 环境音：out = S.master（接到 ctx.destination）
+  //   - 有声视频：out = 增益节点 → MediaStreamAudioDestinationNode（只进录制流，不外放）
+  function createAmbience(name, ctx, out) {
+    const preset = PRESETS[name]
+    if (!preset || !ctx || !out) return null
+    const src = ctx.createBufferSource()
+    src.buffer = makeNoiseBuffer(ctx, preset.noise)
+    src.loop = true
+    const extra = preset.build(ctx, src, out) || []
+    const nodes = [src].concat(extra)
+    src.start()
+    return {
+      nodes,
+      stop() {
+        nodes.forEach((n) => {
+          try { n.stop && n.stop() } catch (e) {}
+          try { n.disconnect() } catch (e) {}
+        })
+      },
+    }
+  }
+
   function start(name) {
     clearTimeout(S.stopTimer)
     const ctx = ensureCtx()
     if (!ctx) return false
     if (ctx.state === 'suspended') ctx.resume()
     stopNodes()
-    const preset = PRESETS[name]
-    if (!preset) return false
-    const src = ctx.createBufferSource()
-    src.buffer = makeNoiseBuffer(ctx, preset.noise)
-    src.loop = true
-    const extra = preset.build(ctx, src, S.master)
-    S.nodes = [src].concat(extra || [])
-    src.start()
+    const amb = createAmbience(name, ctx, S.master)
+    if (!amb) return false
+    S.nodes = amb.nodes
     S.current = name
     rampMaster(ctx, S.volume * 0.6, 0.25)   // 缓入，避免咔哒
     return true
@@ -139,9 +158,10 @@
 
   window.Soundscape = {
     presets: ['off', 'rain', 'tide'],
-    start, stop, setVolume,
+    start, stop, setVolume, createAmbience,
     setPreset(name) { if (name === 'off') stop(); else start(name) },
     current() { return S.current },
+    context() { return S.ctx },
     get volume() { return S.volume },
   }
 })()

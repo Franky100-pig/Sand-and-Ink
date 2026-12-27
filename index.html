@@ -77,6 +77,19 @@
 
     <button id="clear" class="ghost" data-i18n="clear">归零</button>
     <button id="export" class="ghost" data-i18n="save">存图</button>
+    <label class="mini-select"><span data-i18n="movieSoundLabel">音</span>
+      <select id="movie-sound" data-i18n-aria="movieSoundAria" aria-label="视频音景">
+        <option value="rain" data-i18n="soundRain">雨</option>
+        <option value="tide" data-i18n="soundTide">潮</option>
+        <option value="off" data-i18n="movieMute">无声</option>
+      </select>
+    </label>
+    <label class="mini-select"><span data-i18n="movieResLabel">画质</span>
+      <select id="movie-res" data-i18n-aria="movieResAria" aria-label="导出画质">
+        <option value="720">720p</option>
+        <option value="1080">1080p</option>
+      </select>
+    </label>
     <button id="movie" class="ghost" data-i18n="movie" data-i18n-title="movieTip" title="把创作过程录成约 15 秒小视频">录制</button>
     <button id="hide" class="ghost" data-i18n="hide" data-i18n-title="hideTip" title="隐藏工具栏（快捷键 C）">隐藏</button>
     <button id="help" class="ghost" data-i18n="help" aria-haspopup="dialog" aria-expanded="false">需要帮助？</button>

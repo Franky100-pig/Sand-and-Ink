@@ -79,6 +79,19 @@
     </div>
     <button id="clear" class="ghost" data-i18n="clear">归零</button>
     <button id="export" class="ghost" data-i18n="save">存图</button>
+    <label class="mini-select"><span data-i18n="movieSoundLabel">音</span>
+      <select id="movie-sound" data-i18n-aria="movieSoundAria" aria-label="视频音景">
+        <option value="rain" data-i18n="soundRain">雨</option>
+        <option value="tide" data-i18n="soundTide">潮</option>
+        <option value="off" data-i18n="movieMute">无声</option>
+      </select>
+    </label>
+    <label class="mini-select"><span data-i18n="movieResLabel">画质</span>
+      <select id="movie-res" data-i18n-aria="movieResAria" aria-label="导出画质">
+        <option value="720">720p</option>
+        <option value="1080">1080p</option>
+      </select>
+    </label>
     <button id="movie" class="ghost" data-i18n="movie" data-i18n-title="movieTip" title="把创作过程录成约 15 秒小视频">录制</button>
     <button id="hide" class="ghost" data-i18n="hide" data-i18n-title="hideTip" title="隐藏工具栏（快捷键 C）">隐藏</button>
     <button id="help" class="ghost" data-i18n="help" aria-haspopup="dialog" aria-expanded="false">需要帮助？</button>
@@ -599,6 +612,56 @@
           const r3 = await M.stop()
           check('空录制安全退出（too-short，不崩溃）', r3 && r3.ok === false && r3.reason === 'too-short',
                 'r=' + JSON.stringify(r3))
+
+          // 导出进度：整数百分比去重，0→100
+          const prog = []
+          const rep = M._makeReporter(function (p) { prog.push(p) })
+          ;[0, 0.2, 0.6, 45, 99, 100, 100].forEach(rep)
+          check('导出进度按整数百分比上报且不重复',
+                prog.join(',') === '0,1,45,99,100' && M._totalFrames === 450,
+                'pct=' + prog.join(',') + ' frames=' + M._totalFrames)
+
+          // 画质：720p / 1080p 可选，录制开始时锁定，抓帧按最长边缩放
+          check('分辨率可选 720p / 1080p（不再硬编码 720）',
+                M.resolutions.indexOf(720) >= 0 && M.resolutions.indexOf(1080) >= 0,
+                'res=' + M.resolutions.join('/'))
+          const fakeSrc = { width: 2000, height: 1000 }
+          M.start(function () {}, { longest: 1080 })
+          M.capture(fakeSrc)
+          const cap1080 = M._capCv && (M._capCv.width + 'x' + M._capCv.height)
+          check('1080p：抓帧最长边为 1080', cap1080 === '1080x540' && M._longest === 1080, 'cap=' + cap1080)
+          await M.stop()
+          await new Promise(function (r) { setTimeout(r, 30) })
+          M.start(function () {}, { longest: 720 })
+          M.capture(fakeSrc)
+          const cap720 = M._capCv && (M._capCv.width + 'x' + M._capCv.height)
+          check('720p：抓帧最长边为 720', cap720 === '720x360' && M._longest === 720, 'cap=' + cap720)
+          await M.stop()
+
+          // 有声视频：雨 / 潮音景合成复用 Soundscape，且只进录制流不外放
+          const acCands = M._audioCandidates || []
+          check('有声编码候选含音频编解码器且 MP4 优先',
+                acCands.length > 0 && /mp4a|opus/.test(acCands[0]) && acCands[0].indexOf('mp4') >= 0,
+                'first=' + (acCands[0] || ''))
+          check('无声选项不创建音轨', M._createAmbienceStream('off') === null, 'off=null')
+          if (window.Soundscape && typeof window.Soundscape.createAmbience === 'function') {
+            const AC = window.AudioContext || window.webkitAudioContext
+            if (AC) {
+              const ac = new AC()
+              const g = ac.createGain()
+              const amb = window.Soundscape.createAmbience('rain', ac, g)
+              check('Soundscape 可为视频单独合成雨/潮音景',
+                    !!(amb && amb.nodes && amb.nodes.length >= 2),
+                    'nodes=' + (amb && amb.nodes ? amb.nodes.length : 0))
+              if (amb) amb.stop()
+              ac.close()
+            }
+          }
+          const ast = M._createAmbienceStream('rain')
+          check('视频音景可生成 MediaStream 音轨',
+                !!(ast && ast.stream && ast.stream.getAudioTracks().length > 0),
+                'tracks=' + (ast && ast.stream ? ast.stream.getAudioTracks().length : 0))
+          if (ast) ast.stop()
         }
 
         // s2) 录制按钮：必须真的绑定 handler，并且点击后产生**可观察的结果**。
@@ -627,7 +690,18 @@
                 reacted,
                 'canRecord=' + canRecord + ' idle="' + idleTxt + '" ' + detail)
           if (window.Movie && window.Movie.isRecording()) await window.Movie.stop()
+          if (hook.movieResetUi) hook.movieResetUi()
         }
+
+        // s3) 录制设置控件：音景 + 画质
+        const mSound = document.getElementById('movie-sound')
+        const mRes = document.getElementById('movie-res')
+        check('工具栏含视频音景选择（雨 / 潮 / 无声）',
+              !!mSound && ['rain', 'tide', 'off'].every((v) => mSound.querySelector('option[value="' + v + '"]')),
+              'value=' + (mSound && mSound.value))
+        check('工具栏含导出画质选择（720p / 1080p）',
+              !!mRes && ['720', '1080'].every((v) => mRes.querySelector('option[value="' + v + '"]')),
+              'value=' + (mRes && mRes.value))
 
         // t) PWA / 移动端：manifest 已声明、页面禁用下拉刷新、画布禁用触摸滚动
         check('PWA manifest 已链接', !!document.querySelector('link[rel="manifest"]'))

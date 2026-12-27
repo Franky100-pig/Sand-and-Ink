@@ -44,8 +44,10 @@
       ariaBar: '画具', ariaMode: '物态', ariaInks: '你的墨色', ariaMats: '你的材料',
       immersive: '按 C 呼出工具栏',
       sound: '声音', soundRain: '雨', soundTide: '潮', soundVol: '音量', soundAria: '环境音',
-      movie: '录制', movieStop: '停止', movieProcessing: '生成中…', movieTooShort: '录太短', movieUnsupported: '不支持',
-      movieTip: '把创作过程录成约 15 秒小视频（再点一次结束）',
+      movie: '录制', movieStop: '停止', movieProcessing: '生成中', movieTooShort: '录太短', movieUnsupported: '不支持',
+      movieTip: '把创作过程录成约 15 秒有声小视频（再点一次结束）',
+      movieSoundLabel: '音', movieSoundAria: '视频音景', movieMute: '无声',
+      movieResLabel: '画质', movieResAria: '导出画质',
       langTitle: '切换语言 / Language',
       help: '需要帮助？',
       helpTitle: '需要帮助？',
@@ -84,8 +86,10 @@
       immersive: '按 C 呼出工具栏',
       immersive: 'Press C to show the toolbar',
       sound: 'Sound', soundRain: 'Rain', soundTide: 'Tide', soundVol: 'Vol', soundAria: 'Ambience',
-      movie: 'Record', movieStop: 'Stop', movieProcessing: 'Encoding…', movieTooShort: 'Too short', movieUnsupported: 'No video',
-      movieTip: 'Record your creation as a ~15s clip (tap again to finish)',
+      movie: 'Record', movieStop: 'Stop', movieProcessing: 'Encoding', movieTooShort: 'Too short', movieUnsupported: 'No video',
+      movieTip: 'Record your creation as a ~15s clip with ambience (tap again to finish)',
+      movieSoundLabel: 'Sound', movieSoundAria: 'Video ambience', movieMute: 'Mute',
+      movieResLabel: 'Size', movieResAria: 'Export resolution',
       langTitle: '切换语言 / Language',
       help: 'Need Help?',
       helpTitle: 'Need Help?',
@@ -792,22 +796,38 @@
     }
   })
 
-  // ── 短视频录制：关 → 开 → 关，导出约 15 秒 MP4（不支持则 WebM）（离线、零网络）──
+  // ── 短视频录制：关 → 开 → 关，导出约 15 秒有声 MP4（不支持则 WebM）（离线、零网络）──
+  // 录制前可选音景（雨 / 潮 / 无声）与画质（720p / 1080p），录制开始即锁定，
+  // 导出时逐帧回传百分比，按钮显示「生成中 42%」而不是干等。
   const movieBtn = $('movie')
+  const movieSoundSel = $('movie-sound')
+  const movieResSel = $('movie-res')
   let movieBusy = false
   function movieDict() { return I18N[state.lang] || I18N.zh }
   function movieRevert(btn, text, ms) { setTimeout(() => { if (btn) btn.textContent = text }, ms || 1600) }
+  function movieSettingsLock(locked) {
+    if (movieSoundSel) movieSoundSel.disabled = locked
+    if (movieResSel) movieResSel.disabled = locked
+  }
+  function movieEndBusy() {
+    movieBusy = false
+    if (movieBtn) { movieBtn.disabled = false; movieBtn.classList.remove('processing') }
+    movieSettingsLock(false)
+  }
   on(movieBtn, 'click', () => {
     if (!movieBtn || movieBusy || !window.Movie) return
     const d = movieDict()
     if (window.Movie.isRecording()) {
-      movieBtn.textContent = d.movieProcessing
+      movieBtn.textContent = d.movieProcessing + ' 0%'
       movieBtn.classList.remove('rec')
+      movieBtn.classList.add('processing')
       movieBtn.disabled = true
       movieBusy = true
-      window.Movie.stop().then((r) => {
-        movieBusy = false
-        movieBtn.disabled = false
+      window.Movie.stop({
+        ambience: movieSoundSel ? movieSoundSel.value : 'rain',
+        onProgress: (pct) => { movieBtn.textContent = d.movieProcessing + ' ' + pct + '%' },
+      }).then((r) => {
+        movieEndBusy()
         if (r && r.ok) {
           movieBtn.textContent = d.saved
           movieRevert(movieBtn, d.movie, 1800)
@@ -817,14 +837,19 @@
           movieBtn.textContent = msg
           movieRevert(movieBtn, d.movie, 2000)
         }
+      }).catch(() => {
+        movieEndBusy()
+        movieBtn.textContent = d.movie
       })
     } else {
-      const res = window.Movie.start(grabComposite)
+      const longest = movieResSel ? Number(movieResSel.value) : 720
+      const res = window.Movie.start(grabComposite, { longest })
       if (!res || !res.ok) {
         movieBtn.textContent = d.movieUnsupported
         movieRevert(movieBtn, d.movie, 2000)
         return
       }
+      movieSettingsLock(true)
       movieBtn.textContent = d.movieStop
       movieBtn.classList.add('rec')
     }
@@ -885,6 +910,10 @@
     engine, sand, state, aiTick, advanceAiPour, setMode,
     sound: window.Soundscape, movie: window.Movie,
     clearUndoArmed: () => clearUndoArmed, performClearUndo, cancelClearUndo,
+    movieResetUi() {
+      movieEndBusy()
+      if (movieBtn) { movieBtn.classList.remove('rec'); movieBtn.textContent = movieDict().movie }
+    },
     wakeLockSupported: () => !!navigator.wakeLock,
   }
 

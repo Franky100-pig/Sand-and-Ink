@@ -1,6 +1,6 @@
 # Sand-and-Ink
 
-A **fully offline, account-free, privacy-first** sandbox for unwinding. One canvas, two materials — switch with the 墨/沙 (Ink/Sand) toggle. No scores, no levels, no way to fail; everything runs 100% offline in your browser.
+A **fully offline, account-free, privacy-first** sandbox for unwinding. One canvas, two materials — switch with the 墨/沙 (Ink/Sand) toggle. No scores, no levels, no way to fail; everything runs 100% offline in your browser. Just enjoy your healing time!
 
 ## Contents
 - [Modes](#modes)
@@ -31,10 +31,9 @@ All three are screenshots directly from the website, not made-up ones.
 
 ## How it works
 
-- **Ink mode**: you paint on the paper and the ink keeps bleeding on its own. A quiet "dumb AI" companion occasionally adds a stroke of its own — but the moment you touch the canvas it steps aside, and its next stroke avoids where you just painted. Your brush always wins.
+- **Ink mode**: you paint on the paper and the ink keeps bleeding on its own. A quiet "dumb AI" companion occasionally adds a stroke of its own — but the moment you touch the canvas it steps aside, and its next stroke avoids where you just painted. Your brush always wins. You can also turn it off whenever you want.
 - **Sand mode**: pick a material and pour it onto the canvas — sand / fire / water / cloud / bomb / seed / plant / snow / steam — and watch them fall, rise, flow, and react. The same AI companion quietly pours a little pile and stops as soon as you draw.
 
-> This is the first minimal slice of IDEAS.md #001 ("offline sandbox healing tool"):
 > ink fluid + dumb AI + interrupt/yield rules. **No machine learning involved.**
 
 ## Run it
